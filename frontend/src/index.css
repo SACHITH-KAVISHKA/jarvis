@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-base-950 text-slate-200 antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04";
+}
+
+/* Light theme overrides (applied when <html> lacks .dark). */
+html:not(.dark) body {
+  @apply bg-slate-50 text-slate-800;
+}
+html:not(.dark) {
+  color-scheme: light;
+}
+
+/* Thin, unobtrusive scrollbars. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: theme("colors.base.700") transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  @apply bg-base-700 rounded-full;
+}
+
+/* Accessible focus ring, honoured everywhere. */
+:focus-visible {
+  @apply outline-none ring-2 ring-accent-400 ring-offset-2 ring-offset-base-950;
+}
+html:not(.dark) :focus-visible {
+  @apply ring-offset-white;
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---- Markdown / prose styling for chat messages ---- */
+.prose-chat {
+  @apply text-[0.95rem] leading-relaxed;
+}
+.prose-chat p {
+  @apply my-2;
+}
+.prose-chat p:first-child {
+  @apply mt-0;
+}
+.prose-chat p:last-child {
+  @apply mb-0;
+}
+.prose-chat ul {
+  @apply my-2 list-disc pl-5;
+}
+.prose-chat ol {
+  @apply my-2 list-decimal pl-5;
+}
+.prose-chat li {
+  @apply my-1;
+}
+.prose-chat a {
+  @apply text-accent-400 underline underline-offset-2;
+}
+.prose-chat h1,
+.prose-chat h2,
+.prose-chat h3 {
+  @apply mb-2 mt-3 font-semibold;
+}
+.prose-chat table {
+  @apply my-2 w-full border-collapse text-sm;
+}
+.prose-chat th,
+.prose-chat td {
+  @apply border border-base-700 px-3 py-1.5 text-left;
+}
+.prose-chat code:not(pre code) {
+  @apply rounded bg-base-800 px-1.5 py-0.5 font-mono text-[0.85em] text-accent-400;
+}
+html:not(.dark) .prose-chat code:not(pre code) {
+  @apply bg-slate-200 text-accent-600;
+}
+.prose-chat pre {
+  @apply my-3 overflow-x-auto rounded-lg bg-base-950 p-4 text-sm;
+  border: 1px solid theme("colors.base.700");
+}
+html:not(.dark) .prose-chat pre {
+  @apply bg-slate-900 text-slate-100;
+}
+
+/* highlight.js — a muted theme that fits the palette. */
+.hljs-comment,
+.hljs-quote {
+  @apply text-slate-500;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in {
+  @apply text-accent-400;
+}
+.hljs-string,
+.hljs-title,
+.hljs-name {
+  @apply text-emerald-400;
+}
+.hljs-number,
+.hljs-literal {
+  @apply text-amber-400;
+}
+.hljs-attr,
+.hljs-attribute {
+  @apply text-sky-400;
+}

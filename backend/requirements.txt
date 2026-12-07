@@ -1,0 +1,30 @@
+# ---- Web framework ----
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-multipart==0.0.20
+
+# ---- Database ----
+sqlalchemy[asyncio]==2.0.52
+aiomysql==0.2.0
+cryptography>=43   # required by MySQL 8 caching_sha2_password auth (after server restarts)
+alembic==1.14.0
+# asyncmy==0.2.10   # alternative async MySQL driver (needs a C toolchain on some platforms)
+
+# ---- Security ----
+passlib[bcrypt]==1.7.4
+
+# ---- AI providers (optional; only needed for the matching AI_PROVIDER) ----
+anthropic==0.42.0
+openai==1.59.6
+
+# ---- Utilities ----
+httpx==0.28.1
+
+# ---- Windows actions (agent tools) ----
+psutil==6.1.1           # system status, find/close running apps
+Pillow==11.1.0          # screenshots and screen analysis
+pycaw==20240210 ; sys_platform == "win32"   # precise volume control
+comtypes==1.4.8 ; sys_platform == "win32"
+opencv-python-headless==4.10.0.84   # webcam photos for "look at this"

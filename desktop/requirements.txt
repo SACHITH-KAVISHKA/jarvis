@@ -1,0 +1,12 @@
+# JARVIS desktop app (voice + HUD). Installed into backend/.venv by start-jarvis.
+pystray==0.19.5            # system-tray icon (the HUD itself uses Tkinter, built into Python)
+Pillow==11.1.0             # draws the HUD orb and app icon
+sounddevice==0.5.1         # microphone + speaker audio (PortAudio bundled on Windows)
+numpy>=1.26,<2.3
+openwakeword==0.6.0        # offline "Hey Jarvis" wake word (ONNX runtime on Windows)
+edge-tts==7.3.1            # natural neural voice (needs internet)
+soundfile==0.13.1          # compresses voice recordings (Opus) before upload
+miniaudio==1.61            # decodes the voice audio (small, no ffmpeg needed)
+pyttsx3==2.98              # offline fallback voice (Windows SAPI)
+httpx==0.28.1
+vosk==0.3.45               # offline "wake up buddy" phrase detection
